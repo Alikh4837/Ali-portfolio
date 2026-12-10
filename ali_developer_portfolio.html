@@ -1,0 +1,696 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ali — Developer Portfolio</title>
+  <meta name="description" content="Personal developer portfolio — projects, skills, experience, and contact." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+          },
+          colors: {
+            brand: {
+              50: '#eef2ff',
+              100: '#e0e7ff',
+              500: '#6366f1',
+              600: '#4f46e5',
+              700: '#4338ca',
+            }
+          }
+        }
+      }
+    };
+  </script>
+  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+  <style>
+    body {
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    }
+    .gradient-text {
+      background: linear-gradient(135deg, #4f46e5 0%, #0ea5e9 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .dark .gradient-text {
+      background: linear-gradient(135deg, #818cf8 0%, #38bdf8 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .placeholder-slot {
+      border: 1.5px dashed rgba(99, 102, 241, 0.45);
+    }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100 antialiased transition-colors duration-200">
+
+  <!-- =========================================================
+       NAVIGATION
+       ========================================================= -->
+  <header class="sticky top-0 z-40 backdrop-blur-md bg-slate-50/85 dark:bg-slate-950/85 border-b border-slate-200/80 dark:border-slate-800/80">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-4">
+      <a href="#top" id="nav-brand" class="text-lg font-bold tracking-tight text-slate-900 dark:text-white flex items-center gap-2">
+        <span class="w-8 h-8 rounded-lg bg-indigo-600 text-white flex items-center justify-center text-sm font-extrabold" id="brand-initials">A</span>
+        <span id="brand-name">Ali</span>
+      </a>
+
+      <nav class="hidden md:flex items-center gap-6 text-sm font-medium text-slate-600 dark:text-slate-300">
+        <a href="#about" class="hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors">About</a>
+        <a href="#skills" class="hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors">Skills</a>
+        <a href="#projects" class="hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors">Projects</a>
+        <a href="#experience" class="hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors">Experience</a>
+        <a href="#contact" class="hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors">Contact</a>
+      </nav>
+
+      <div class="flex items-center gap-2">
+        <button id="theme-toggle" type="button" aria-label="Toggle dark mode"
+          class="p-2 rounded-lg border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors">
+          <i data-lucide="moon" class="w-4 h-4 dark:hidden"></i>
+          <i data-lucide="sun" class="w-4 h-4 hidden dark:block"></i>
+        </button>
+        <a href="#contact" class="hidden sm:inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white text-sm font-medium transition-colors">
+          Hire Me
+        </a>
+        <button id="mobile-menu-btn" type="button" aria-label="Open menu"
+          class="md:hidden p-2 rounded-lg border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-200">
+          <i data-lucide="menu" class="w-5 h-5"></i>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Menu -->
+    <div id="mobile-menu" class="hidden md:hidden border-t border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 px-4 py-3 space-y-2 text-sm font-medium">
+      <a href="#about" class="block py-1.5 text-slate-700 dark:text-slate-200 hover:text-indigo-600">About</a>
+      <a href="#skills" class="block py-1.5 text-slate-700 dark:text-slate-200 hover:text-indigo-600">Skills</a>
+      <a href="#projects" class="block py-1.5 text-slate-700 dark:text-slate-200 hover:text-indigo-600">Projects</a>
+      <a href="#experience" class="block py-1.5 text-slate-700 dark:text-slate-200 hover:text-indigo-600">Experience</a>
+      <a href="#contact" class="block py-1.5 text-slate-700 dark:text-slate-200 hover:text-indigo-600">Contact</a>
+    </div>
+  </header>
+
+  <main id="top" class="max-w-5xl mx-auto px-4 sm:px-6">
+
+    <!-- =========================================================
+         HERO SECTION
+         ========================================================= -->
+    <section class="py-14 sm:py-20 grid grid-cols-1 md:grid-cols-12 gap-10 items-center">
+      <div class="md:col-span-7 space-y-5">
+        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-indigo-50 dark:bg-indigo-950/60 border border-indigo-200/80 dark:border-indigo-800/60 text-indigo-700 dark:text-indigo-300 text-xs font-semibold">
+          <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
+          <span id="hero-badge">[Availability Status — e.g., Open to Full-Time / Internships]</span>
+        </div>
+
+        <h1 class="text-3xl sm:text-5xl font-extrabold tracking-tight text-slate-900 dark:text-white leading-tight">
+          Hi, I'm <span id="hero-name" class="gradient-text">Ali</span>
+        </h1>
+
+        <p id="hero-role" class="text-lg sm:text-xl font-semibold text-slate-700 dark:text-slate-200">
+          [Your Target Role — e.g., Python &amp; Full-Stack Developer]
+        </p>
+
+        <p id="hero-bio" class="text-slate-600 dark:text-slate-400 leading-relaxed max-w-xl">
+          [Add a concise 2–3 sentence introduction here describing what you build, your core tech stack, and the kind of problems you enjoy solving.]
+        </p>
+
+        <div class="flex flex-wrap items-center gap-3 pt-2">
+          <a href="#projects" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-sm font-semibold shadow-sm transition-colors">
+            <i data-lucide="folder-git-2" class="w-4 h-4"></i>
+            View Projects
+          </a>
+          <a href="#contact" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-800 dark:text-slate-100 text-sm font-semibold transition-colors">
+            <i data-lucide="send" class="w-4 h-4"></i>
+            Let's Talk
+          </a>
+          <button id="cv-download-btn" type="button" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl border border-dashed border-indigo-400 dark:border-indigo-700 text-indigo-600 dark:text-indigo-300 hover:bg-indigo-50 dark:hover:bg-indigo-950/40 text-sm font-semibold transition-colors">
+            <i data-lucide="file-text" class="w-4 h-4"></i>
+            Download CV
+          </button>
+        </div>
+
+        <div id="hero-socials" class="flex items-center gap-3 pt-2"></div>
+      </div>
+
+      <!-- Photo Slot -->
+      <div class="md:col-span-5 flex justify-center">
+        <div class="relative w-64 h-64 sm:w-72 sm:h-72 rounded-3xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-lg overflow-hidden flex items-center justify-center p-3">
+          <div id="photo-container" class="w-full h-full rounded-2xl bg-gradient-to-br from-indigo-50 to-sky-50 dark:from-slate-800 dark:to-slate-900 placeholder-slot flex flex-col items-center justify-center text-center p-4">
+            <div class="w-20 h-20 rounded-full bg-indigo-100 dark:bg-indigo-950 text-indigo-600 dark:text-indigo-300 flex items-center justify-center mb-3">
+              <i data-lucide="user" class="w-10 h-10"></i>
+            </div>
+            <p class="text-sm font-semibold text-slate-700 dark:text-slate-200">Your Photo Here</p>
+            <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">Set <code class="px-1 py-0.5 rounded bg-slate-200/70 dark:bg-slate-800">photoUrl</code> in <code class="px-1 py-0.5 rounded bg-slate-200/70 dark:bg-slate-800">PORTFOLIO_DATA</code></p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         ABOUT SECTION
+         ========================================================= -->
+    <section id="about" class="py-12 border-t border-slate-200/80 dark:border-slate-800/80">
+      <div class="space-y-2 mb-8">
+        <p class="text-xs font-bold uppercase tracking-wider text-indigo-600 dark:text-indigo-400">About</p>
+        <h2 class="text-2xl sm:text-3xl font-bold text-slate-900 dark:text-white">A little bit about me</h2>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+        <div class="md:col-span-2 bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-6 space-y-4">
+          <p id="about-text-1" class="text-slate-600 dark:text-slate-300 leading-relaxed">
+            [Paragraph 1: Share your background, degree/education, and what got you into software development.]
+          </p>
+          <p id="about-text-2" class="text-slate-600 dark:text-slate-300 leading-relaxed">
+            [Paragraph 2: Highlight what you're currently building or learning, and what kind of team or projects you want to contribute to next.]
+          </p>
+        </div>
+
+        <div id="about-highlights" class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-6 space-y-4">
+          <!-- Populated by PORTFOLIO_DATA -->
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         SKILLS SECTION
+         ========================================================= -->
+    <section id="skills" class="py-12 border-t border-slate-200/80 dark:border-slate-800/80">
+      <div class="space-y-2 mb-8">
+        <p class="text-xs font-bold uppercase tracking-wider text-indigo-600 dark:text-indigo-400">Skills</p>
+        <h2 class="text-2xl sm:text-3xl font-bold text-slate-900 dark:text-white">Technologies &amp; Tools</h2>
+      </div>
+
+      <div id="skills-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+        <!-- Populated by PORTFOLIO_DATA -->
+      </div>
+    </section>
+
+    <!-- =========================================================
+         PROJECTS SECTION
+         ========================================================= -->
+    <section id="projects" class="py-12 border-t border-slate-200/80 dark:border-slate-800/80">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
+        <div class="space-y-2">
+          <p class="text-xs font-bold uppercase tracking-wider text-indigo-600 dark:text-indigo-400">Projects</p>
+          <h2 class="text-2xl sm:text-3xl font-bold text-slate-900 dark:text-white">Selected Work</h2>
+        </div>
+
+        <div id="project-filters" class="flex flex-wrap gap-2">
+          <!-- Populated dynamically -->
+        </div>
+      </div>
+
+      <div id="projects-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        <!-- Populated by PORTFOLIO_DATA -->
+      </div>
+    </section>
+
+    <!-- =========================================================
+         EXPERIENCE & EDUCATION SECTION
+         ========================================================= -->
+    <section id="experience" class="py-12 border-t border-slate-200/80 dark:border-slate-800/80">
+      <div class="space-y-2 mb-8">
+        <p class="text-xs font-bold uppercase tracking-wider text-indigo-600 dark:text-indigo-400">Background</p>
+        <h2 class="text-2xl sm:text-3xl font-bold text-slate-900 dark:text-white">Experience &amp; Education</h2>
+      </div>
+
+      <div id="experience-list" class="space-y-4">
+        <!-- Populated by PORTFOLIO_DATA -->
+      </div>
+    </section>
+
+    <!-- =========================================================
+         CONTACT SECTION
+         ========================================================= -->
+    <section id="contact" class="py-12 border-t border-slate-200/80 dark:border-slate-800/80">
+      <div class="grid grid-cols-1 md:grid-cols-12 gap-8 items-start">
+        <div class="md:col-span-5 space-y-4">
+          <p class="text-xs font-bold uppercase tracking-wider text-indigo-600 dark:text-indigo-400">Contact</p>
+          <h2 class="text-2xl sm:text-3xl font-bold text-slate-900 dark:text-white">Get in touch</h2>
+          <p class="text-slate-600 dark:text-slate-400 leading-relaxed text-sm sm:text-base">
+            Have an opportunity, project, or question? Send a message using the form or reach out directly.
+          </p>
+
+          <div class="space-y-3 pt-2 text-sm">
+            <div class="flex items-center gap-3 text-slate-700 dark:text-slate-300">
+              <div class="w-9 h-9 rounded-lg bg-indigo-50 dark:bg-indigo-950/60 text-indigo-600 dark:text-indigo-400 flex items-center justify-center shrink-0">
+                <i data-lucide="mail" class="w-4 h-4"></i>
+              </div>
+              <span id="contact-email-display">[your.email@example.com]</span>
+            </div>
+            <div class="flex items-center gap-3 text-slate-700 dark:text-slate-300">
+              <div class="w-9 h-9 rounded-lg bg-indigo-50 dark:bg-indigo-950/60 text-indigo-600 dark:text-indigo-400 flex items-center justify-center shrink-0">
+                <i data-lucide="map-pin" class="w-4 h-4"></i>
+              </div>
+              <span id="contact-location-display">[Your City, Country]</span>
+            </div>
+          </div>
+        </div>
+
+        <form id="contact-form" novalidate class="md:col-span-7 bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-6 space-y-4 shadow-sm">
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+              <label for="input-name" class="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1.5">Name</label>
+              <input id="input-name" name="name" type="text" required placeholder="Your name"
+                class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+            </div>
+            <div>
+              <label for="input-email" class="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1.5">Email</label>
+              <input id="input-email" name="email" type="email" required placeholder="you@example.com"
+                class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+            </div>
+          </div>
+
+          <div>
+            <label for="input-message" class="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1.5">Message</label>
+            <textarea id="input-message" name="message" rows="4" required placeholder="Tell me about your project or role..."
+              class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500"></textarea>
+          </div>
+
+          <p id="form-error" class="hidden text-xs font-medium text-rose-600 dark:text-rose-400"></p>
+
+          <button id="submit-btn" type="submit"
+            class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-sm font-semibold transition-colors">
+            <i data-lucide="send" class="w-4 h-4"></i>
+            <span>Send Message</span>
+          </button>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <!-- =========================================================
+       FOOTER
+       ========================================================= -->
+  <footer class="border-t border-slate-200/80 dark:border-slate-800/80 mt-8">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 py-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-sm text-slate-500 dark:text-slate-400">
+      <p id="footer-copy">&copy; 2026 Ali. Built as a static site for Vercel.</p>
+      <a href="#top" class="inline-flex items-center gap-1.5 hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors">
+        Back to top <i data-lucide="arrow-up" class="w-4 h-4"></i>
+      </a>
+    </div>
+  </footer>
+
+  <!-- Toast Notification -->
+  <div id="toast" role="status" aria-live="polite"
+    class="fixed bottom-5 right-5 z-50 hidden max-w-sm px-4 py-3 rounded-xl bg-slate-900 dark:bg-slate-800 text-white text-sm shadow-xl border border-slate-700 flex items-center gap-2.5">
+    <i data-lucide="info" class="w-4 h-4 text-indigo-400 shrink-0"></i>
+    <span id="toast-msg"></span>
+  </div>
+
+  <!-- =========================================================
+       EDITABLE PORTFOLIO CONTENT & APP LOGIC
+       Update the PORTFOLIO_DATA object below with your details.
+       ========================================================= -->
+  <script>
+    const PORTFOLIO_DATA = {
+      name: "Ali",
+      initials: "A",
+      availability: "[Open to Opportunities — Update in PORTFOLIO_DATA]",
+      role: "[Your Target Role — e.g., Python / ML / Full-Stack Developer]",
+      shortBio: "[Add your 2–3 sentence intro here once your latest CV is ready.]",
+      photoUrl: "", // Example: "./images/profile.jpg" (place file in /images/ when deploying)
+      cvUrl: "",    // Example: "./Ali_CV.pdf" (place PDF in root folder when deploying)
+
+      contact: {
+        email: "[your.email@example.com]",
+        location: "[Your City, Country]",
+        // Optional: paste your Formspree URL (e.g. "https://formspree.io/f/xxxxxxx") to receive emails directly
+        formspreeEndpoint: ""
+      },
+
+      socials: [
+        { label: "GitHub", icon: "github", url: "" },
+        { label: "LinkedIn", icon: "linkedin", url: "" },
+        { label: "Instagram", icon: "instagram", url: "" }
+      ],
+
+      aboutParagraphs: [
+        "[Paragraph 1: Summarize your education, core focus, and what you enjoy building.]",
+        "[Paragraph 2: Mention your recent work since June 2025, internships, or target roles.]"
+      ],
+
+      highlights: [
+        { label: "Focus", value: "[e.g., Python / Backend / ML]" },
+        { label: "Education", value: "[Your Degree & University]" },
+        { label: "Location", value: "[Your City, Country]" },
+        { label: "Availability", value: "[Immediate / Open to Remote]" }
+      ],
+
+      skills: [
+        {
+          category: "Languages",
+          icon: "code-2",
+          items: ["Python", "[Language 2]", "[Language 3]", "HTML / CSS", "SQL"]
+        },
+        {
+          category: "Frameworks & Libraries",
+          icon: "layers",
+          items: ["[Framework 1]", "[Framework 2]", "[Library 1]", "Tailwind CSS"]
+        },
+        {
+          category: "Tools & Platforms",
+          icon: "wrench",
+          items: ["Git & GitHub", "Vercel", "[Database]", "[Cloud / IDE]"]
+        }
+      ],
+
+      projects: [
+        {
+          id: "proj-1",
+          title: "Acci Alert (Final Year Project)",
+          category: "Python / ML",
+          description: "[Add a concise summary of Acci Alert: problem solved, your role, tech stack, and outcome.]",
+          tech: ["Python", "[Tech 2]", "[Tech 3]"],
+          githubUrl: "",
+          liveUrl: "",
+          accent: "from-indigo-500 to-sky-500"
+        },
+        {
+          id: "proj-2",
+          title: "[Project 2 Title]",
+          category: "Web",
+          description: "[Add your second project description, key features, and what you built.]",
+          tech: ["[Tech 1]", "[Tech 2]", "[Tech 3]"],
+          githubUrl: "",
+          liveUrl: "",
+          accent: "from-emerald-500 to-teal-500"
+        },
+        {
+          id: "proj-3",
+          title: "[Project 3 Title]",
+          category: "Python / ML",
+          description: "[Add your third project description or replace with a new project from your CV.]",
+          tech: ["[Tech 1]", "[Tech 2]"],
+          githubUrl: "",
+          liveUrl: "",
+          accent: "from-amber-500 to-rose-500"
+        }
+      ],
+
+      experience: [
+        {
+          role: "[Job / Internship Title]",
+          org: "[Company or Organization Name]",
+          period: "[Month Year – Month Year]",
+          summary: "[1–2 sentences describing what you built, improved, or delivered.]"
+        },
+        {
+          role: "[Degree / Certification — e.g., BS Computer Science]",
+          org: "[University / Institution Name]",
+          period: "[Start Year – End Year]",
+          summary: "[Key coursework, Final Year Project, or academic highlights.]"
+        }
+      ]
+    };
+
+    // =========================================================
+    // RENDER & INTERACTIVITY
+    // =========================================================
+    let activeProjectCategory = "All";
+    let toastTimer = null;
+
+    function showToast(message) {
+      const toast = document.getElementById("toast");
+      const msg = document.getElementById("toast-msg");
+      msg.textContent = message;
+      toast.classList.remove("hidden");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        toast.classList.add("hidden");
+      }, 3600);
+    }
+
+    function renderPortfolio() {
+      // Hero & Brand
+      document.title = PORTFOLIO_DATA.name + " — Developer Portfolio";
+      document.getElementById("brand-initials").textContent = PORTFOLIO_DATA.initials;
+      document.getElementById("brand-name").textContent = PORTFOLIO_DATA.name;
+      document.getElementById("hero-badge").textContent = PORTFOLIO_DATA.availability;
+      document.getElementById("hero-name").textContent = PORTFOLIO_DATA.name;
+      document.getElementById("hero-role").textContent = PORTFOLIO_DATA.role;
+      document.getElementById("hero-bio").textContent = PORTFOLIO_DATA.shortBio;
+      document.getElementById("footer-copy").textContent = "\u00A9 2026 " + PORTFOLIO_DATA.name + ". Built as a static site for Vercel.";
+
+      // Photo slot
+      if (PORTFOLIO_DATA.photoUrl) {
+        const container = document.getElementById("photo-container");
+        container.classList.remove("placeholder-slot", "p-4");
+        container.innerHTML = `<img src="${PORTFOLIO_DATA.photoUrl}" alt="${PORTFOLIO_DATA.name}" class="w-full h-full object-cover rounded-2xl" />`;
+      }
+
+      // Socials
+      const socialsEl = document.getElementById("hero-socials");
+      socialsEl.innerHTML = "";
+      PORTFOLIO_DATA.socials.forEach((s) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 hover:border-indigo-400 text-xs font-semibold text-slate-700 dark:text-slate-300 transition-colors";
+        btn.innerHTML = `<i data-lucide="${s.icon}" class="w-3.5 h-3.5"></i><span>${s.label}</span>`;
+        btn.addEventListener("click", () => {
+          if (s.url) {
+            window.open(s.url, "_blank", "noopener,noreferrer");
+          } else {
+            showToast(`Add your ${s.label} URL in PORTFOLIO_DATA.socials to activate this link.`);
+          }
+        });
+        socialsEl.appendChild(btn);
+      });
+
+      // About
+      document.getElementById("about-text-1").textContent = PORTFOLIO_DATA.aboutParagraphs[0] || "";
+      document.getElementById("about-text-2").textContent = PORTFOLIO_DATA.aboutParagraphs[1] || "";
+
+      const highlightsEl = document.getElementById("about-highlights");
+      highlightsEl.innerHTML = PORTFOLIO_DATA.highlights.map((h) => `
+        <div class="pb-3 last:pb-0 border-b last:border-b-0 border-slate-100 dark:border-slate-800">
+          <p class="text-xs font-semibold uppercase tracking-wider text-slate-400">${h.label}</p>
+          <p class="text-sm font-medium text-slate-800 dark:text-slate-200 mt-0.5">${h.value}</p>
+        </div>
+      `).join("");
+
+      // Skills
+      const skillsEl = document.getElementById("skills-grid");
+      skillsEl.innerHTML = PORTFOLIO_DATA.skills.map((group) => `
+        <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-6 space-y-4">
+          <div class="flex items-center gap-2.5">
+            <div class="w-9 h-9 rounded-xl bg-indigo-50 dark:bg-indigo-950/60 text-indigo-600 dark:text-indigo-400 flex items-center justify-center">
+              <i data-lucide="${group.icon}" class="w-4 h-4"></i>
+            </div>
+            <h3 class="font-bold text-slate-900 dark:text-white">${group.category}</h3>
+          </div>
+          <div class="flex flex-wrap gap-2">
+            ${group.items.map((item) => `
+              <span class="px-3 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 text-xs font-medium">${item}</span>
+            `).join("")}
+          </div>
+        </div>
+      `).join("");
+
+      // Contact info
+      document.getElementById("contact-email-display").textContent = PORTFOLIO_DATA.contact.email;
+      document.getElementById("contact-location-display").textContent = PORTFOLIO_DATA.contact.location;
+
+      renderProjectFilters();
+      renderProjects();
+      renderExperience();
+
+      if (window.lucide) {
+        window.lucide.createIcons();
+      }
+    }
+
+    function renderProjectFilters() {
+      const categories = ["All", ...new Set(PORTFOLIO_DATA.projects.map((p) => p.category))];
+      const container = document.getElementById("project-filters");
+      container.innerHTML = "";
+      categories.forEach((cat) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        const active = cat === activeProjectCategory;
+        btn.className = active
+          ? "px-3.5 py-1.5 rounded-lg bg-indigo-600 text-white text-xs font-semibold transition-colors"
+          : "px-3.5 py-1.5 rounded-lg bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-slate-600 dark:text-slate-300 hover:border-indigo-400 text-xs font-semibold transition-colors";
+        btn.textContent = cat;
+        btn.addEventListener("click", () => {
+          activeProjectCategory = cat;
+          renderProjectFilters();
+          renderProjects();
+          if (window.lucide) window.lucide.createIcons();
+        });
+        container.appendChild(btn);
+      });
+    }
+
+    function renderProjects() {
+      const grid = document.getElementById("projects-grid");
+      const list = activeProjectCategory === "All"
+        ? PORTFOLIO_DATA.projects
+        : PORTFOLIO_DATA.projects.filter((p) => p.category === activeProjectCategory);
+
+      grid.innerHTML = list.map((p) => `
+        <article class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 overflow-hidden flex flex-col shadow-sm hover:shadow-md transition-shadow">
+          <div class="h-32 bg-gradient-to-br ${p.accent} p-5 flex items-end justify-between text-white">
+            <span class="px-2.5 py-1 rounded-md bg-black/25 backdrop-blur-sm text-xs font-semibold">${p.category}</span>
+            <i data-lucide="sparkles" class="w-5 h-5 opacity-80"></i>
+          </div>
+          <div class="p-5 flex-1 flex flex-col justify-between space-y-4">
+            <div class="space-y-2">
+              <h3 class="text-lg font-bold text-slate-900 dark:text-white">${p.title}</h3>
+              <p class="text-sm text-slate-600 dark:text-slate-400 leading-relaxed">${p.description}</p>
+            </div>
+            <div class="space-y-4">
+              <div class="flex flex-wrap gap-1.5">
+                ${p.tech.map((t) => `<span class="px-2.5 py-0.5 rounded-md bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 text-xs font-medium">${t}</span>`).join("")}
+              </div>
+              <div class="flex items-center gap-2 pt-2 border-t border-slate-100 dark:border-slate-800">
+                <button type="button" data-project-link="github" data-project-id="${p.id}"
+                  class="flex-1 inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-lg border border-slate-200 dark:border-slate-700 hover:bg-slate-50 dark:hover:bg-slate-800 text-xs font-semibold text-slate-700 dark:text-slate-200 transition-colors">
+                  <i data-lucide="github" class="w-3.5 h-3.5"></i> Code
+                </button>
+                <button type="button" data-project-link="live" data-project-id="${p.id}"
+                  class="flex-1 inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-xs font-semibold text-white transition-colors">
+                  <i data-lucide="external-link" class="w-3.5 h-3.5"></i> Live Demo
+                </button>
+              </div>
+            </div>
+          </div>
+        </article>
+      `).join("");
+
+      grid.querySelectorAll("[data-project-link]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const id = btn.getAttribute("data-project-id");
+          const kind = btn.getAttribute("data-project-link");
+          const proj = PORTFOLIO_DATA.projects.find((item) => item.id === id);
+          const url = kind === "github" ? proj?.githubUrl : proj?.liveUrl;
+          if (url) {
+            window.open(url, "_blank", "noopener,noreferrer");
+          } else {
+            showToast(`Add the ${kind === "github" ? "GitHub" : "Live Demo"} URL for "${proj?.title}" in PORTFOLIO_DATA.`);
+          }
+        });
+      });
+    }
+
+    function renderExperience() {
+      const list = document.getElementById("experience-list");
+      list.innerHTML = PORTFOLIO_DATA.experience.map((item) => `
+        <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-6 flex flex-col sm:flex-row sm:items-start justify-between gap-3">
+          <div class="space-y-1.5">
+            <h3 class="text-base font-bold text-slate-900 dark:text-white">${item.role}</h3>
+            <p class="text-sm font-medium text-indigo-600 dark:text-indigo-400">${item.org}</p>
+            <p class="text-sm text-slate-600 dark:text-slate-400 leading-relaxed pt-1">${item.summary}</p>
+          </div>
+          <span class="inline-flex items-center px-3 py-1 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 text-xs font-semibold shrink-0 self-start">
+            ${item.period}
+          </span>
+        </div>
+      `).join("");
+    }
+
+    // Theme toggle
+    function initTheme() {
+      let saved = null;
+      try {
+        saved = localStorage.getItem("portfolio-theme");
+      } catch (e) {}
+      if (saved === "dark") {
+        document.documentElement.classList.add("dark");
+      }
+      document.getElementById("theme-toggle").addEventListener("click", () => {
+        const isDark = document.documentElement.classList.toggle("dark");
+        try {
+          localStorage.setItem("portfolio-theme", isDark ? "dark" : "light");
+        } catch (e) {}
+      });
+    }
+
+    // Mobile menu
+    document.getElementById("mobile-menu-btn").addEventListener("click", () => {
+      document.getElementById("mobile-menu").classList.toggle("hidden");
+    });
+    document.querySelectorAll("#mobile-menu a").forEach((link) => {
+      link.addEventListener("click", () => {
+        document.getElementById("mobile-menu").classList.add("hidden");
+      });
+    });
+
+    // CV button
+    document.getElementById("cv-download-btn").addEventListener("click", () => {
+      if (PORTFOLIO_DATA.cvUrl) {
+        window.open(PORTFOLIO_DATA.cvUrl, "_blank", "noopener,noreferrer");
+      } else {
+        showToast("Upload your CV PDF to the project folder and set cvUrl in PORTFOLIO_DATA.");
+      }
+    });
+
+    // Contact form validation & submission
+    document.getElementById("contact-form").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const name = document.getElementById("input-name").value.trim();
+      const email = document.getElementById("input-email").value.trim();
+      const message = document.getElementById("input-message").value.trim();
+      const errorEl = document.getElementById("form-error");
+      const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+      errorEl.classList.add("hidden");
+      if (!name) {
+        errorEl.textContent = "Please enter your name.";
+        errorEl.classList.remove("hidden");
+        return;
+      }
+      if (!emailRegex.test(email)) {
+        errorEl.textContent = "Please enter a valid email address.";
+        errorEl.classList.remove("hidden");
+        return;
+      }
+      if (message.length < 5) {
+        errorEl.textContent = "Please enter a short message (at least 5 characters).";
+        errorEl.classList.remove("hidden");
+        return;
+      }
+
+      if (PORTFOLIO_DATA.contact.formspreeEndpoint) {
+        try {
+          const res = await fetch(PORTFOLIO_DATA.contact.formspreeEndpoint, {
+            method: "POST",
+            headers: { "Content-Type": "application/json", "Accept": "application/json" },
+            body: JSON.stringify({ name, email, message })
+          });
+          if (res.ok) {
+            e.target.reset();
+            showToast("Message sent! Thank you for reaching out.");
+          } else {
+            showToast("Could not send via Formspree. Please check your endpoint.");
+          }
+        } catch (err) {
+          showToast("Network error while sending message. Please try again.");
+        }
+      } else {
+        const targetEmail = PORTFOLIO_DATA.contact.email.includes("[")
+          ? ""
+          : PORTFOLIO_DATA.contact.email;
+        if (targetEmail) {
+          const subject = encodeURIComponent(`Portfolio Inquiry from ${name}`);
+          const body = encodeURIComponent(`From: ${name} (${email})\n\n${message}`);
+          window.location.href = `mailto:${targetEmail}?subject=${subject}&body=${body}`;
+          showToast("Opening your email client to send the message.");
+        } else {
+          showToast("Validation passed! Add your email or Formspree URL in PORTFOLIO_DATA to receive messages.");
+        }
+        e.target.reset();
+      }
+    });
+
+    initTheme();
+    renderPortfolio();
+  </script>
+</body>
+</html>
